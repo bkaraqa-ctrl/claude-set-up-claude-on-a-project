@@ -16,3 +16,8 @@ The one thing I did call out explicitly is the `require.main === module` guard i
 - **allow**: `npm test`, `npm run lint` — read-only, side-effect-free commands I run constantly; no reason to approve them every time.
 - **ask**: `git push` — pushes affect shared history, so I want a pause before one goes out, even though it's routine enough not to block outright.
 - **deny**: `Read(./.env)` and `git push --force` — these are outright blocked rather than "ask," because an accidental yes is costly in either case. `.env` would hold real secrets if one existed, and letting Claude read it risks that content leaking into a later response, commit message, or log even unintentionally. A force-push can silently discard other people's commits on a shared branch — without a deny rule here, a single wrong confirmation (mine or Claude's) could lose work that's hard or impossible to recover.
+
+## Verification
+
+- `/memory` opened `CLAUDE.md` and confirmed it loads for the project.
+- `/permissions` showed the configured rules active — a stray local `ask` rule for `Bash(ls *)` from `settings.local.json` was removed during review, leaving the shared `allow`/`ask`/`deny` rules from `settings.json` as the active set.

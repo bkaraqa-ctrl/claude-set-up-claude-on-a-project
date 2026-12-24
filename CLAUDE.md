@@ -18,6 +18,11 @@ npm run lint     # checks code style with ESLint
 
 To run a single test file: `node --test tests/users.test.js`.
 
+## Conventions
+
+- Use CommonJS (`require`/`module.exports`), not `import`/`export` — the project isn't configured for ES modules.
+- Route handlers read/write data through `db/store.js`'s exported functions, never by mutating `users` or `nextId` directly from a route file.
+
 ## Architecture
 
 - `server.js` — entry point. Builds the Express `app`, mounts one router per resource, and only calls `app.listen` when run directly (`require.main === module`), so `tests/*.test.js` can `require("../server")` and drive it with `supertest` against an unbound app instance.
